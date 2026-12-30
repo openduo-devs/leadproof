@@ -12,6 +12,7 @@ const hostOf = (url: string): string => {
   }
 };
 export const isSocialUrl = (url: string): boolean => SOCIAL.test(hostOf(url));
+export const isGoogleUrl = (url: string): boolean => /(?:^|\.)(?:google\.[a-z]{2,3}(?:\.[a-z]{2})?|googleapis\.com|goo\.gl)$/.test(hostOf(url));
 export const isDirectoryUrl = (url: string): boolean => DIRECTORY.test(hostOf(url));
 
 /** Turns "shop.example.com" into a full address. Returns null for anything that is not a web address. */

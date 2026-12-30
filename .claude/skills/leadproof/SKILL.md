@@ -19,6 +19,8 @@ Every command starts with `npm run -s lp --`. Run one command per call, exactly 
 
     npm run -s lp -- start --city "Leeds" --type "dentists" --service "web design" --limit 10
 
+Add `--no-website` when the user only wants businesses that need a first website, such as "shops without a website".
+
 The default is 10 leads and the maximum is 25. The answer contains the run ID and the work folder.
 
 ## Rules that always apply
@@ -40,6 +42,10 @@ The default is 10 leads and the maximum is 25. The answer contains the run ID an
 `npm run -s lp -- find --run RUN`
 
 Check that `place` is the right city. If the business type is not recognised, pick OpenStreetMap tags yourself: `--tags craft=plumber,shop=bathroom_furnishing`.
+
+If `leadType` in `info` is `no_website`, only businesses without a website can become leads. Leave the ones with a `listedWebsite` alone, they are there as nearby competitors. If a search turns up a website, record it with `verify`, then `skip`.
+
+Then ask for live hints: `npm run -s lp -- suggest --run RUN`. This works once per run, and only if the user has set up a Google Maps key. If not, carry on. Google does not allow these details to be saved, so never write them to a file or show them as saved leads. Pick likely businesses that are not in the list yet, search the web for each, and add only what those results show, with their link. Drop a business that no other source shows. Never read the `.env` file.
 
 If OpenStreetMap fails or gives fewer businesses than about twice the limit, use web search for more. Prefer the business's own page or a local directory as the source. Skip chains, franchises and businesses reported as closed. Write them to `work/add.json` in the work folder:
 

@@ -9,12 +9,12 @@
     "node": ">=22.19"
   },
   "scripts": {
-    "setup": "npm install --no-fund --no-audit && playwright install chromium && tsx src/cli/main.ts doctor",
-    "dev": "tsx src/server/main.ts",
-    "dev:mock": "tsx src/server/main.ts --mock",
+    "setup": "node scripts/setup.ts",
+    "dev": "node --import tsx src/server/main.ts",
+    "dev:mock": "node --import tsx src/server/main.ts --mock",
     "start": "node dist/src/server/main.js",
-    "check": "tsx src/cli/main.ts check-url",
-    "lp": "tsx src/cli/main.ts",
+    "check": "node --import tsx src/cli/main.ts check-url",
+    "lp": "node --import tsx src/cli/main.ts",
     "fixtures": "tsx fixtures/generate.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

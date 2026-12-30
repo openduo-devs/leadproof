@@ -64,11 +64,12 @@ Leads saved before the error are kept. `partial` is then `true`.
   "claudeInstalled": { "ok": true, "detail": "Version 2.1.358" },
   "claudeSignedIn": { "ok": true, "detail": "Signed in" },
   "browser": { "ok": true, "detail": "Chromium 159.0.8154.112" },
+  "googleMaps": { "ok": null, "detail": "Optional, not set up." },
   "activeRunId": null
 }
 ```
 
-`ok` can be `null`, which means it could not be detected. A run may still work then. `activeRunId` lets a reloaded page find the run in progress.
+`ok` can be `null`, which means it could not be detected. A run may still work then. `googleMaps` is an optional extra and never blocks a run. `activeRunId` lets a reloaded page find the run in progress.
 
 ## GET and PUT /api/settings
 
@@ -85,19 +86,20 @@ Errors: `VALIDATION`.
 ## POST /api/runs
 
 ```json
-{ "city": "Harborview", "businessType": "plumbers", "service": "Websites", "limit": 10 }
+{ "city": "Harborview", "businessType": "plumbers", "service": "Websites", "limit": 10, "leadType": "any" }
 ```
 
 - `city` and `businessType` are required. A country or region helps with common names: `"Newport, Wales"`.
 - `service` falls back to the saved setting. If both are empty the answer is `VALIDATION`.
 - `limit` is 1 to 25, and 10 if left out.
+- `leadType` is `any` (the default) or `no_website`, which returns only businesses for which no website could be found.
 
 Answer, 202:
 
 ```json
 {
   "id": "r20260105-k3x9ab",
-  "input": { "city": "Harborview", "businessType": "plumbers", "service": "Websites", "limit": 10 },
+  "input": { "city": "Harborview", "businessType": "plumbers", "service": "Websites", "limit": 10, "leadType": "any" },
   "source": "server", "status": "running", "partial": false,
   "startedAt": "2026-01-05T09:00:00.000Z",
   "attribution": { "text": "© OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright" },

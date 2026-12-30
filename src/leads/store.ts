@@ -6,8 +6,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { z } from 'zod';
 import {
-  APP, Evidence, Lead, LeadId, Run, RunEvent, RunId, Settings,
-  type LeadDetail, type LeadSummary, type Rank, type RunDetail, type RunInput, type RunSummary,
+  APP, Evidence, Lead, LeadId, Run, RunEvent, RunId, RunInput, Settings,
+  type LeadDetail, type LeadSummary, type Rank, type RunDetail, type RunSummary,
 } from '../shared/index.ts';
 
 /** Finds the project folder from either src/ or dist/src/. */
@@ -91,7 +91,8 @@ export class Store {
   }
 
   /* ---------- runs ---------- */
-  async createRun(input: RunInput, source: Run['source']): Promise<Run> {
+  async createRun(raw: z.input<typeof RunInput>, source: Run['source']): Promise<Run> {
+    const input = RunInput.parse(raw);
     const day = now().slice(0, 10).replaceAll('-', '');
     const id = `r${day}-${[...randomBytes(6)].map((b) => (b % 36).toString(36)).join('')}`;
     const run: Run = {

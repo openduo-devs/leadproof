@@ -238,6 +238,8 @@ export const RunInput = z.object({
   businessType: line(80),
   service: line(160),
   limit: z.number().int().min(1).max(APP.leads.max).default(APP.leads.default),
+  /** "no_website" keeps only businesses for which no website could be found. */
+  leadType: z.enum(['any', 'no_website']).default('any'),
 });
 export type RunInput = z.infer<typeof RunInput>;
 
@@ -315,6 +317,8 @@ export const Health = z.object({
   /** ok is null when sign-in state could not be detected. */
   claudeSignedIn: HealthItem,
   browser: HealthItem,
+  /** Optional extra source. ok is null when no key is set, which never blocks a run. */
+  googleMaps: HealthItem,
   activeRunId: RunId.nullable(),
 });
 export type Health = z.infer<typeof Health>;

@@ -59,6 +59,7 @@ Any run error code in `docs/API.md` works.
 - Say "we couldn't find a website", never "no website".
 - Show `unknown` checks as "not checked", not as faults, and label speed numbers as a lab test.
 - Show `place` near the start of a run, so a wrong city is easy to spot.
+- Offer a choice between all businesses and only those without a website (`leadType`).
 - There is no send button on purpose. Offer "copy message" and let the user set the status.
 - Names can be long, right to left, or in any alphabet. `dir="auto"` helps.
 
@@ -82,6 +83,26 @@ Any run error code in `docs/API.md` works.
 **OpenStreetMap credit:** "Business data © OpenStreetMap contributors, available under the Open Database License", linked to https://www.openstreetmap.org/copyright.
 
 **OpenStreetMap usage policy, please make this easy to see.** The public Nominatim service asks tools like this one to point their users to its policy: https://operations.osmfoundation.org/policies/nominatim/. In short: at most one request a second, a User-Agent that identifies the app, cached results, visible credit, and no bulk use. The code already does this. Anyone who publishes a fork or runs it a lot should set `contactUrl` in `src/shared/app.config.ts`, so OpenStreetMap can reach them, and use their own Nominatim or Overpass server for heavy use.
+
+## Google Maps suggestions (optional)
+
+Users can copy `.env.example` to `.env` and add their own Google key. The README should say:
+
+- It needs a Google Cloud project with billing on and "Places API (New)" enabled. Restrict the key to that API and set a daily quota.
+- Each run makes up to 3 requests, billed at Google's Text Search Enterprise rate after the free monthly amount.
+- Google forbids saving or reusing its Maps content, and using it in a listings or directory service: https://cloud.google.com/maps-platform/terms. The tool uses the results only as hints for a separate web search. Whether that use is allowed is for each user to decide.
+
+The API reports only whether a key is set. Never ask for the key in the web app.
+
+## If Claude Code's sandbox is on
+
+Inside Claude Code, the sandbox stops the website checks: they start Chromium, open a local port and visit arbitrary websites. The user can let only this tool's commands run outside it, by adding this to `.claude/settings.local.json` in the project (git ignores that file):
+
+```json
+{ "sandbox": { "excludedCommands": ["npm run -s lp -- *"] } }
+```
+
+This is the user's choice, so the project does not ship it. Runs started through `npm run dev` do not load the user's personal settings, so a sandbox turned on there does not affect them.
 
 ## Renaming the tool
 
