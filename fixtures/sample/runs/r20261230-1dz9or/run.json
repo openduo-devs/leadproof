@@ -1,0 +1,23 @@
+{
+  "id": "r20261230-1dz9or",
+  "input": {
+    "city": "Port Ellery",
+    "businessType": "garden care",
+    "service": "Websites for local businesses",
+    "limit": 10
+  },
+  "source": "mock",
+  "status": "failed",
+  "partial": true,
+  "place": "Harborview, Example County",
+  "attribution": {
+    "text": "© OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/copyright"
+  },
+  "startedAt": "2026-12-30T07:20:37.556Z",
+  "finishedAt": "2026-12-30T07:20:39.732Z",
+  "error": {
+    "code": "CLAUDE_USAGE_LIMIT",
+    "message": "Your Claude usage limit was reached. Leads saved so far are kept. Try again after it resets."
+  }
+}

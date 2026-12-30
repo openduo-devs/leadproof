@@ -1,0 +1,17 @@
+[
+  {
+    "id": "E01",
+    "check": "website_search",
+    "status": "problem",
+    "value": "social_only",
+    "display": "We searched for the business name and town. We found a social page, but couldn't find a website.",
+    "method": "web_search",
+    "details": [
+      "Search: Lantern Lane Pottery Harborview",
+      "A social page with recent photos, and no website of its own.",
+      "https://www.instagram.com/example",
+      "https://www.instagram.com/example"
+    ],
+    "capturedAt": "2026-12-30T07:20:31.690Z"
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "name": "Lantern Lane Pottery",
+  "address": "2 Lantern Lane, Harborview",
+  "email": "hello@lanternlane.example.com",
+  "location": {
+    "lat": 51.205,
+    "lon": 1.21
+  },
+  "id": "r20261230-y1egjp-07",
+  "runId": "r20261230-y1egjp",
+  "businessType": "independent shops and trades",
+  "city": "Harborview",
+  "stage": "saved",
+  "sources": [
+    {
+      "provider": "openstreetmap",
+      "url": "https://www.openstreetmap.org/node/900000005",
+      "retrievedAt": "2026-12-30T07:19:47.004Z",
+      "attribution": "© OpenStreetMap contributors"
+    }
+  ],
+  "website": {
+    "status": "social_only",
+    "socialUrls": [
+      "https://www.instagram.com/example"
+    ],
+    "searches": [
+      {
+        "query": "Lantern Lane Pottery Harborview",
+        "found": "A social page with recent photos, and no website of its own.",
+        "urls": [
+          "https://www.instagram.com/example"
+        ]
+      }
+    ],
+    "verifiedAt": "2026-12-30T07:20:31.689Z"
+  },
+  "problems": [
+    {
+      "type": "social_only",
+      "title": "We found a social page, but couldn't find a website",
+      "problem": "We searched for the business name and town. We found a social page, but couldn't find a website.",
+      "why": "People who do not use that social network may not find your services, hours or how to reach you.",
+      "fix": "A simple website with the basics can sit alongside your social page.",
+      "severity": 4,
+      "evidenceIds": [
+        "E01"
+      ]
+    }
+  ],
+  "noWebsite": {
+    "summary": "We searched for Lantern Lane Pottery in Harborview. We found your social page, but couldn't find a website.",
+    "outline": [
+      {
+        "section": "Home",
+        "purpose": "Your pottery, your story and where to find you."
+      },
+      {
+        "section": "Classes",
+        "purpose": "Dates, prices and how to book a place."
+      },
+      {
+        "section": "Shop",
+        "purpose": "Pieces for sale and how to order."
+      },
+      {
+        "section": "Contact",
+        "purpose": "Address, opening hours and a short form."
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Harborview Bikes",
+        "distanceMeters": 111,
+        "websiteUrl": "https://harborviewbikes.example.com/",
+        "sourceUrl": "https://www.openstreetmap.org/node/900000002"
+      },
+      {
+        "name": "Saltmarsh Cafe",
+        "distanceMeters": 111,
+        "websiteUrl": "https://saltmarshcafe.example.com/",
+        "sourceUrl": "https://www.openstreetmap.org/node/900000003"
+      },
+      {
+        "name": "Old Town Barbers",
+        "distanceMeters": 334,
+        "websiteUrl": "https://oldtownbarbers.example.com/",
+        "sourceUrl": "https://www.openstreetmap.org/node/900000001"
+      }
+    ]
+  },
+  "rank": {
+    "level": "high",
+    "score": 72,
+    "reasons": [
+      "Serious problem: We found a social page, but couldn't find a website",
+      "Can be reached by email.",
+      "A first website is exactly what this service offers."
+    ]
+  },
+  "message": "Hello, I found the Lantern Lane Pottery social page but couldn't find a website with class dates or opening hours. I made a short report with a simple outline of what one could include. Would you like to see it? Robin Vale, Vale Web Studio",
+  "messageEvidenceIds": [
+    "E01"
+  ],
+  "status": "won",
+  "createdAt": "2026-12-30T07:19:47.016Z",
+  "updatedAt": "2026-12-30T07:20:37.555Z"
+}

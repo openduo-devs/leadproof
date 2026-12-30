@@ -1,0 +1,172 @@
+[
+  {
+    "id": "E01",
+    "check": "reachable",
+    "status": "problem",
+    "value": "500",
+    "display": "The website address opened an error page instead of the website.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E02",
+    "check": "screenshot_mobile",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E03",
+    "check": "screenshot_desktop",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E04",
+    "check": "viewport",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E05",
+    "check": "sideways_scroll",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E06",
+    "check": "text_size",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E07",
+    "check": "phone_link",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E08",
+    "check": "contact_form",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E09",
+    "check": "address",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E10",
+    "check": "directions",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E11",
+    "check": "opening_hours",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E12",
+    "check": "booking_link",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E13",
+    "check": "broken_links",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E14",
+    "check": "page_title",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E15",
+    "check": "meta_description",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E16",
+    "check": "main_content_time",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  },
+  {
+    "id": "E17",
+    "check": "performance_score",
+    "status": "unknown",
+    "value": null,
+    "display": "Not checked because the website did not open.",
+    "method": "browser",
+    "url": "https://ellerygardens.example.com/",
+    "capturedAt": "2026-12-30T07:20:39.495Z"
+  }
+]

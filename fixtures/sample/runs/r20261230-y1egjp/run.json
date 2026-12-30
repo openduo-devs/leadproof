@@ -1,0 +1,19 @@
+{
+  "id": "r20261230-y1egjp",
+  "input": {
+    "city": "Harborview",
+    "businessType": "independent shops and trades",
+    "service": "Websites for local businesses",
+    "limit": 6
+  },
+  "source": "mock",
+  "status": "completed",
+  "partial": false,
+  "place": "Harborview, Example County",
+  "attribution": {
+    "text": "© OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/copyright"
+  },
+  "startedAt": "2026-12-30T07:19:47.000Z",
+  "finishedAt": "2026-12-30T07:20:37.547Z"
+}

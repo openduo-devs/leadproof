@@ -1,0 +1,70 @@
+{
+  "name": "Saltmarsh Cafe",
+  "address": "1 Shore Walk, Harborview",
+  "location": {
+    "lat": 51.206,
+    "lon": 1.21
+  },
+  "id": "r20261230-y1egjp-06",
+  "runId": "r20261230-y1egjp",
+  "businessType": "independent shops and trades",
+  "city": "Harborview",
+  "stage": "saved",
+  "sources": [
+    {
+      "provider": "openstreetmap",
+      "url": "https://www.openstreetmap.org/node/900000003",
+      "retrievedAt": "2026-12-30T07:19:47.004Z",
+      "attribution": "© OpenStreetMap contributors"
+    }
+  ],
+  "website": {
+    "status": "has_website",
+    "url": "https://saltmarshcafe.example.com/",
+    "socialUrls": [],
+    "listedUrl": "https://saltmarshcafe.example.com/",
+    "searches": [],
+    "verifiedAt": "2026-12-30T07:20:09.832Z"
+  },
+  "problems": [
+    {
+      "type": "slow_load",
+      "title": "The website is slow to appear on a phone",
+      "problem": "In a speed test the main content took about 11.4 seconds to appear.",
+      "why": "People choosing where to eat may give up before they see your menu.",
+      "fix": "Ask whoever looks after the site to shrink large files and remove extras the page does not need.",
+      "severity": 5,
+      "evidenceIds": [
+        "E17"
+      ]
+    },
+    {
+      "type": "no_phone",
+      "title": "We could not find a phone number",
+      "problem": "We did not find a phone number on the page we checked.",
+      "why": "People who want to ask about a table may not be able to reach you.",
+      "fix": "Add your number at the top of the page as a link that starts a call.",
+      "severity": 3,
+      "evidenceIds": [
+        "E10"
+      ]
+    }
+  ],
+  "fixFirst": "Start with the phone number, which is quick to add. Then ask about the loading time.",
+  "rank": {
+    "level": "medium",
+    "score": 52,
+    "reasons": [
+      "Serious problem: The website is slow to appear on a phone",
+      "No public phone, email or contact form was found.",
+      "Some of the problems match a website service."
+    ]
+  },
+  "message": "Hello, I tested the Saltmarsh Cafe website and the main content took about 11.4 seconds to appear in a phone speed test. I wrote a short report that explains why this can happen and what to do. Would you like a copy? Robin Vale, Vale Web Studio",
+  "messageEvidenceIds": [
+    "E17"
+  ],
+  "status": "not_sent",
+  "createdAt": "2026-12-30T07:19:47.015Z",
+  "updatedAt": "2026-12-30T07:20:31.469Z"
+}
