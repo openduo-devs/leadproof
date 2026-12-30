@@ -1,0 +1,82 @@
+{
+  "name": "Copper Kettle Plumbing",
+  "address": "4 Quay Road, Harborview",
+  "phone": "(555) 010-0177",
+  "location": {
+    "lat": 10.2,
+    "lon": -30
+  },
+  "id": "r20261230-vvg7re-01",
+  "runId": "r20261230-vvg7re",
+  "businessType": "independent shops and trades",
+  "city": "Harborview",
+  "stage": "saved",
+  "sources": [
+    {
+      "provider": "openstreetmap",
+      "url": "https://map.example.com/node/1",
+      "retrievedAt": "2026-12-30T07:22:01.445Z",
+      "attribution": "© OpenStreetMap contributors"
+    }
+  ],
+  "website": {
+    "status": "has_website",
+    "url": "https://copperkettle.example.com/",
+    "socialUrls": [],
+    "listedUrl": "https://copperkettle.example.com/",
+    "searches": [],
+    "verifiedAt": "2026-12-30T07:22:01.467Z"
+  },
+  "problems": [
+    {
+      "type": "sideways_scroll",
+      "title": "The page slides sideways on a phone",
+      "problem": "The home page is wider than a phone screen, so part of the text about your services is cut off at the edge.",
+      "why": "Someone with a leak may be reading on a phone and could miss what you offer.",
+      "fix": "Make the services panel shrink to fit the screen.",
+      "severity": 3,
+      "evidenceIds": [
+        "E06"
+      ]
+    },
+    {
+      "type": "phone_not_tappable",
+      "title": "Your phone number does not start a call when tapped",
+      "problem": "The number on the home page is plain text, not a link that starts a call.",
+      "why": "On some phones people may have to copy the number by hand, and may try someone else.",
+      "fix": "Turn the number into a link that starts a call, and put it at the top of the page.",
+      "severity": 3,
+      "evidenceIds": [
+        "E10"
+      ]
+    },
+    {
+      "type": "tiny_text",
+      "title": "Your main introduction is in very small text",
+      "problem": "The paragraph that explains your work is much smaller than the rest of the page on a phone.",
+      "why": "People may skip the part that explains why they should choose you.",
+      "fix": "Use the same comfortable text size across the whole page.",
+      "severity": 3,
+      "evidenceIds": [
+        "E07"
+      ]
+    }
+  ],
+  "fixFirst": "Start with the phone number. It is a small change and it makes calling you easier for anyone on a phone.",
+  "rank": {
+    "level": "high",
+    "score": 70,
+    "reasons": [
+      "Noticeable problem: The page slides sideways on a phone",
+      "Can be reached by phone.",
+      "The main problems are ones a new website can solve."
+    ]
+  },
+  "message": "Hello, I looked at the Copper Kettle Plumbing website on a phone and noticed the page slides sideways, so part of your services text is cut off. I wrote a short report with pictures and simple fixes. Would you like me to send it over? Robin Vale, Vale Web Studio",
+  "messageEvidenceIds": [
+    "E06"
+  ],
+  "status": "not_sent",
+  "createdAt": "2026-12-30T07:22:01.454Z",
+  "updatedAt": "2026-12-30T07:22:07.888Z"
+}

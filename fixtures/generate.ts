@@ -18,12 +18,13 @@ const store = new Store(path.join(projectRoot(), 'data', 'sample-build'));
 await rm(store.dir, { recursive: true, force: true });
 await store.saveSettings({ name: 'Robin Vale', business: 'Vale Web Studio', service: 'Websites for local businesses', contact: 'hello@valeweb.example.com, (555) 010-0190' });
 
-let node = 900_000_000;
+let node = 1;
+// Coordinates are in the open Atlantic and links use example.com, so no real place is shown.
 const biz = (name: string, lat: number, more: Partial<FoundBusiness> = {}): FoundBusiness => ({
-  name, location: { lat, lon: 1.21 }, ...more,
-  source: { provider: 'openstreetmap', url: `https://www.openstreetmap.org/node/${node++}`, retrievedAt: new Date().toISOString(), attribution: '© OpenStreetMap contributors' },
+  name, location: { lat, lon: -30 }, ...more,
+  source: { provider: 'openstreetmap', url: `https://map.example.com/node/${node++}`, retrievedAt: new Date().toISOString(), attribution: '© OpenStreetMap contributors' },
 });
-const provider = (businesses: FoundBusiness[]): LeadProvider => ({ id: 'sample', label: 'OpenStreetMap', search: async () => ({ place: 'Harborview, Example County', businesses }) });
+const provider = (businesses: FoundBusiness[], city = 'Harborview'): LeadProvider => ({ id: 'sample', label: 'OpenStreetMap', search: async () => ({ place: `${city}, Example County`, businesses }) });
 const site = (host: string): string => `https://${host}.example.com/`;
 
 /** Checks a local fixture site but records it under its fictional address. */
@@ -62,14 +63,14 @@ async function website(runId: string, name: string, kind: SiteKind, words: Words
 
 const first = await store.createRun({ city: 'Harborview', businessType: 'independent shops and trades', service: 'Websites for local businesses', limit: 6 }, 'mock');
 await findLeads(store, first, [provider([
-  biz('Copper Kettle Plumbing', 51.2, { phone: '(555) 010-0177', address: '4 Quay Road, Harborview', websiteUrl: site('copperkettle') }),
-  biz('Old Town Barbers', 51.202, { phone: '(555) 010-0133', address: '31 Market Square, Harborview', websiteUrl: site('oldtownbarbers') }),
-  biz('Harborview Bikes', 51.204, { phone: '(555) 010-0155', address: '9 Station Lane, Harborview', websiteUrl: site('harborviewbikes') }),
-  biz('Saltmarsh Cafe', 51.206, { address: '1 Shore Walk, Harborview', websiteUrl: site('saltmarshcafe') }),
-  biz('Maris Upholstery', 51.203, { phone: '(555) 010-0112', address: '17 Mill Street, Harborview' }),
-  biz('Lantern Lane Pottery', 51.205, { email: 'hello@lanternlane.example.com', address: '2 Lantern Lane, Harborview' }),
-  biz('Alder & Finch Bakery', 51.201, { phone: '(555) 010-0101', address: '12 Mill Street, Harborview', websiteUrl: site('alderandfinch') }),
-  biz('Pier Eight Books', 51.207, { address: '8 Pier Approach, Harborview' }),
+  biz('Copper Kettle Plumbing', 10.2, { phone: '(555) 010-0177', address: '4 Quay Road, Harborview', websiteUrl: site('copperkettle') }),
+  biz('Old Town Barbers', 10.202, { phone: '(555) 010-0133', address: '31 Market Square, Harborview', websiteUrl: site('oldtownbarbers') }),
+  biz('Harborview Bikes', 10.204, { phone: '(555) 010-0155', address: '9 Station Lane, Harborview', websiteUrl: site('harborviewbikes') }),
+  biz('Saltmarsh Cafe', 10.206, { address: '1 Shore Walk, Harborview', websiteUrl: site('saltmarshcafe') }),
+  biz('Maris Upholstery', 10.203, { phone: '(555) 010-0112', address: '17 Mill Street, Harborview' }),
+  biz('Lantern Lane Pottery', 10.205, { email: 'hello@lanternlane.example.com', address: '2 Lantern Lane, Harborview' }),
+  biz('Alder & Finch Bakery', 10.201, { phone: '(555) 010-0101', address: '12 Mill Street, Harborview', websiteUrl: site('alderandfinch') }),
+  biz('Pier Eight Books', 10.207, { address: '8 Pier Approach, Harborview' }),
 ])]);
 const run1 = first.id;
 
@@ -150,7 +151,7 @@ for (const [name, status] of [['Harborview Bikes', 'sent'], ['Old Town Barbers',
 
 // A run that stopped early but kept its lead
 const second = await store.createRun({ city: 'Port Ellery', businessType: 'garden care', service: 'Websites for local businesses', limit: 10 }, 'mock');
-await findLeads(store, second, [provider([biz('Ellery Garden Care', 51.4, { phone: '(555) 010-0148', address: '22 Orchard Way, Port Ellery', websiteUrl: site('ellerygardens') }), biz('Hedge & Row', 51.41, { websiteUrl: site('hedgeandrow') })])]);
+await findLeads(store, second, [provider([biz('Ellery Garden Care', 10.4, { phone: '(555) 010-0148', address: '22 Orchard Way, Port Ellery', websiteUrl: site('ellerygardens') }), biz('Hedge & Row', 10.41, { websiteUrl: site('hedgeandrow') })], 'Port Ellery')]);
 await website(second.id, 'Ellery Garden Care', 'down', [
   { type: 'site_down', check: 'reachable', title: 'The website did not open', problem: 'We tried your website address more than once and it showed an error page instead of your site.', why: 'People looking for you may assume the business has closed.', fix: 'Ask your website host to find out why the site is not loading and bring it back.' },
 ], 'Contact your website host today and ask why the site shows an error.', 'high',

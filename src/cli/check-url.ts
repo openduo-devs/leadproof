@@ -29,7 +29,7 @@ export async function checkUrlReport(store: Store, input: string, options: { ski
     sources: [{ provider: 'web_address', url, retrievedAt: now() }],
     website: { status: 'has_website', url: result.finalUrl ?? url, searches: [], socialUrls: [] },
     problems, message: '', messageEvidenceIds: [], status: 'not_sent',
-    ...(problems[0] ? { fixFirst: `Start with number 1. ${problems[0].fix}` } : {}),
+    ...(problems[0] ? { fixFirst: problems.length > 1 ? `Start with number 1. ${problems[0].fix}` : problems[0].fix } : {}),
     rank: rankLead({ problems, websiteStatus: 'has_website', hasContactForm: false, service: run.input.service, phone: result.phones[0], email: result.emails[0] }),
   };
   say('');

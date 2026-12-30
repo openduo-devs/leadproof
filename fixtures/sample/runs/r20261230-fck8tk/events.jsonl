@@ -1,0 +1,7 @@
+{"type":"run_started","at":"2026-12-30T07:22:52.176Z","input":{"city":"Port Ellery","businessType":"garden care","service":"Websites for local businesses","limit":10}}
+{"type":"businesses_found","at":"2026-12-30T07:22:52.177Z","count":2,"provider":"OpenStreetMap"}
+{"type":"website_verified","at":"2026-12-30T07:22:52.182Z","leadId":"r20261230-fck8tk-01","name":"Ellery Garden Care","status":"has_website"}
+{"type":"check_started","at":"2026-12-30T07:22:52.182Z","leadId":"r20261230-fck8tk-01","name":"Ellery Garden Care"}
+{"type":"check_finished","at":"2026-12-30T07:22:54.152Z","leadId":"r20261230-fck8tk-01","name":"Ellery Garden Care","problems":1,"unknown":16}
+{"type":"lead_saved","at":"2026-12-30T07:22:54.342Z","lead":{"id":"r20261230-fck8tk-01","runId":"r20261230-fck8tk","name":"Ellery Garden Care","city":"Port Ellery","businessType":"garden care","phone":"(555) 010-0148","status":"not_sent","updatedAt":"2026-12-30T07:22:54.341Z","websiteStatus":"has_website","websiteUrl":"https://ellerygardens.example.com/","rank":{"level":"high","score":70,"reasons":["Serious problem: The website did not open","Can be reached by phone.","The main problems are ones a new website can solve."]},"problems":[{"type":"site_down","title":"The website did not open","severity":5}]},"saved":1,"target":10}
+{"type":"run_finished","at":"2026-12-30T07:22:54.344Z","status":"failed","partial":true,"leadCount":1,"error":{"code":"CLAUDE_USAGE_LIMIT","message":"Your Claude usage limit was reached. Leads saved so far are kept. Try again after it resets."}}

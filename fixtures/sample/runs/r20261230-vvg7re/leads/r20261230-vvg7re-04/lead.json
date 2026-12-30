@@ -1,0 +1,37 @@
+{
+  "name": "Alder & Finch Bakery",
+  "address": "12 Mill Street, Harborview",
+  "phone": "(555) 010-0101",
+  "location": {
+    "lat": 10.201,
+    "lon": -30
+  },
+  "id": "r20261230-vvg7re-04",
+  "runId": "r20261230-vvg7re",
+  "businessType": "independent shops and trades",
+  "city": "Harborview",
+  "stage": "skipped",
+  "skipReason": "The website works well and no problems were found.",
+  "sources": [
+    {
+      "provider": "openstreetmap",
+      "url": "https://map.example.com/node/7",
+      "retrievedAt": "2026-12-30T07:22:01.445Z",
+      "attribution": "© OpenStreetMap contributors"
+    }
+  ],
+  "website": {
+    "status": "has_website",
+    "url": "https://alderandfinch.example.com/",
+    "socialUrls": [],
+    "listedUrl": "https://alderandfinch.example.com/",
+    "searches": [],
+    "verifiedAt": "2026-12-30T07:22:46.511Z"
+  },
+  "problems": [],
+  "message": "",
+  "messageEvidenceIds": [],
+  "status": "not_sent",
+  "createdAt": "2026-12-30T07:22:01.459Z",
+  "updatedAt": "2026-12-30T07:22:52.156Z"
+}

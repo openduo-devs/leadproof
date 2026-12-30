@@ -46,7 +46,7 @@ const Layout = ({ kind, children, ...p }: ReportProps & { kind: string; children
           <span>{formatDate(p.date)}</span>
         </div>
         <h1 dir="auto" className={lead.name.length > 48 ? 'long' : undefined}>{lead.name}</h1>
-        <p className="where" dir="auto">{[lead.address ?? lead.city, lead.website.status === 'has_website' && lead.website.url ? shortUrl(lead.website.url) : ''].filter(Boolean).join('  |  ')}</p>
+        <p className="where" dir="auto">{[...new Set([lead.address ?? lead.city, lead.website.status === 'has_website' && lead.website.url ? shortUrl(lead.website.url) : ''].filter(Boolean))].join('  |  ')}</p>
         {children}
         {(from || p.settings.contact) && (
           <p className="contact" dir="auto">
