@@ -53,6 +53,10 @@ export class Store {
   workDir(runId: string): string {
     return path.join(this.runDir(runId), 'work');
   }
+  /** Real web search results seen by the server. Outside the work folder, so Claude cannot change it. */
+  searchLogPath(runId: string): string {
+    return path.join(this.runDir(runId), 'searches.jsonl');
+  }
   cacheDir(): string {
     return path.join(this.dir, 'cache');
   }

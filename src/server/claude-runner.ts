@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
+import { recordSearch } from '../leads/search-log.ts';
 import { projectRoot, type Store } from '../leads/store.ts';
 import { APP, type ApiErrorBody, type ErrorCode, type Run, type RunInput } from '../shared/index.ts';
 import { browserHealth, CLAUDE, claudeHealth, type ClaudeCommand } from './health.ts';
@@ -154,6 +155,7 @@ export class ClaudeRunner implements Runner {
     let failure: ErrorCode | null = null;
     let resultOk = false;
     let stderr = '';
+    const searches = new Map<string, string>();
     const timer = setTimeout(() => this.halt(active, { status: 'failed', code: 'TIME_LIMIT' }), limitMs);
     child.stderr!.on('data', (d: Buffer) => { stderr = (stderr + d.toString()).slice(-4000); });
 
@@ -171,7 +173,19 @@ export class ClaudeRunner implements Runner {
       } else if (m.type === 'assistant') {
         if (m.error) failure = classifyFailure(`${m.error} ${textOf(m)}`) ?? failure;
         for (const part of m.message?.content ?? []) {
-          if (part.type === 'tool_use' && part.name === 'WebSearch' && typeof part.input?.query === 'string') void this.progress(runId, `Searching the web: ${part.input.query.slice(0, 160)}`);
+          if (part.type !== 'tool_use' || part.name !== 'WebSearch' || typeof part.input?.query !== 'string') continue;
+          if (part.id) searches.set(part.id, part.input.query);
+          void this.progress(runId, `Searching the web: ${part.input.query.slice(0, 160)}`);
+        }
+      } else if (m.type === 'user' && Array.isArray(m.message?.content)) {
+        for (const part of m.message.content) {
+          const query = searches.get(part.tool_use_id ?? '');
+          if (part.type !== 'tool_result' || part.is_error || query === undefined) continue;
+          try {
+            recordSearch(this.store, runId, query, typeof part.content === 'string' ? part.content : JSON.stringify(part.content ?? ''));
+          } catch {
+            // A full disk. The commands then report the missing search themselves.
+          }
         }
       } else if (m.type === 'result') {
         resultOk = !m.is_error && m.subtype === 'success';
@@ -257,6 +271,6 @@ interface StreamMessage {
   is_error?: boolean;
   result?: string;
   errors?: string[];
-  message?: { content?: { type?: string; name?: string; text?: string; input?: { query?: unknown } }[] };
+  message?: { content?: { type?: string; id?: string; tool_use_id?: string; is_error?: boolean; name?: string; text?: string; content?: unknown; input?: { query?: unknown } }[] };
 }
 const textOf = (m: StreamMessage): string => (Array.isArray(m.message?.content) ? m.message.content : []).map((c) => c.text ?? '').join(' ');

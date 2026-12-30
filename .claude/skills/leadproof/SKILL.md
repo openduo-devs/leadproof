@@ -59,6 +59,8 @@ Repeat a to e for one business before starting the next, so finished leads are k
   - Nothing after two different searches: `verify --lead LEAD --status none_found --query "..." --found "..." --result URL`
   - Not sure: `verify --lead LEAD --status unknown`, then `skip --lead LEAD --reason "We could not tell whether this business has a website."`
 - Directories, review sites and delivery apps are not the business's own website.
+- `--query` holds the exact words you searched, with ` ; ` between two searches.
+- `--result`, `--social` and `sourceUrl` must be links from your search results, copied exactly. Never write a link from memory. Server runs reject links that no search returned.
 - `--found` appears in the report. Use plain words and only what the results showed.
 
 Save a mix if both kinds turn up. A business without a website is a good lead for someone who builds them.

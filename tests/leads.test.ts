@@ -134,6 +134,20 @@ describe('OpenStreetMap', () => {
     await expect(osm.search({ city: 'A', businessType: 'bakery' })).rejects.toMatchObject({ code: 'BUSY' });
     expect(n).toBe(2);
   });
+  it('tries another Overpass server only when the first cannot be reached', async () => {
+    const urls: string[] = [];
+    const make = (first: () => { status: number; body: string }) => new OsmProvider(mkdtempSync(path.join(dir, 'next-')), async (url, init) => {
+      if (!init) return http(url);
+      urls.push(url);
+      return url.includes('overpass-api.de') ? first() : http(url, init);
+    }, { gapMs: 0, busyMs: 1 });
+    const found = await make(() => { throw new Error('reset'); }).search({ city: 'A', businessType: 'bakery' });
+    expect(found.businesses).toHaveLength(3);
+    expect(new Set(urls).size).toBe(2);
+    urls.length = 0;
+    await expect(make(() => ({ status: 429, body: '' })).search({ city: 'A', businessType: 'bakery' })).rejects.toMatchObject({ code: 'BUSY' });
+    expect(new Set(urls).size).toBe(1);
+  });
   it('reports an unknown place, an unknown type and no internet', async () => {
     const make = (h: HttpClient) => new OsmProvider(mkdtempSync(path.join(dir, 'err-')), h, { gapMs: 0, busyMs: 0 });
     await expect(make(async () => ({ status: 200, body: '[]' })).search({ city: 'Nowhere', businessType: 'cafe' })).rejects.toMatchObject({ code: 'PLACE_NOT_FOUND' });

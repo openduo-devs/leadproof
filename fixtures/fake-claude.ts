@@ -77,7 +77,8 @@ switch (mode) {
     break;
   }
   default:
-    out({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'WebSearch', input: { query: 'Copper Kettle Harborview' } }] } });
+    out({ type: 'assistant', message: { content: [{ type: 'tool_use', id: 't1', name: 'WebSearch', input: { query: 'Copper Kettle Harborview' } }] } });
+    out({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 't1', content: 'Links: [{"title":"Kettle","url":"https://directory.example.com/copper-kettle"}]' }] } });
     await save(Math.min(run.input.limit, samples.length));
     await store.write(path.join(store.runDir(runId), 'finished.json'), { finished: true });
     result({});

@@ -7,6 +7,7 @@ import { startSite } from '../fixtures/sites.tsx';
 import { Guard } from '../src/checks/guard.ts';
 import { checkWebsite } from '../src/checks/website.ts';
 import { ProviderError, type FoundBusiness, type LeadProvider } from '../src/leads/provider.ts';
+import { readSearchLog, recordSearch } from '../src/leads/search-log.ts';
 import { projectRoot, Store } from '../src/leads/store.ts';
 import { addBusinesses, checkLead, findLeads, finishRun, readWorkFile, saveDraft, skipLead, verifyWebsite, type Checker } from '../src/leads/workflow.ts';
 import { countPdfPages, writeReport } from '../src/report/render.ts';
@@ -84,6 +85,19 @@ describe.concurrent('workflow', () => {
     const saved = await saveDraft(store, verified, noSite(e!.id), noReport);
     expect(saved.noWebsite?.competitors.map((c) => c.name)).toEqual(['Near Shop', 'Far Shop']);
     expect(saved.noWebsite?.competitors.every((c) => c.sourceUrl.startsWith('https://'))).toBe(true);
+  });
+
+  it('a server run accepts only searches and links that really happened', async () => {
+    const { store, run, leads } = await setup([biz('Maris Upholstery')]);
+    const lead = leads[0]!;
+    const log = () => readSearchLog(store, run.id);
+    await expect(verifyWebsite(store, lead, { status: 'none_found', search }, log())).rejects.toThrow('made no web search');
+    recordSearch(store, run.id, search.query, `Links: [{"title":"Maris","url":"${search.urls[0]}"},{"url":"https://www.instagram.com/maris"}]`);
+    await expect(verifyWebsite(store, lead, { status: 'none_found', search: { ...search, urls: ['https://invented.example.com/maris'] } }, log())).rejects.toThrow('invented.example.com');
+    await expect(verifyWebsite(store, lead, { status: 'none_found', search: { ...search, query: `${search.query}; something else` } }, log())).rejects.toThrow('something else');
+    await expect(addBusinesses(store, run, [{ name: 'Made Up', sourceUrl: 'https://invented.example.com/' }], log())).rejects.toThrow('invented');
+    await expect(verifyWebsite(store, lead, { status: 'social_only', socialUrls: ['https://www.instagram.com/other'], search }, log())).rejects.toThrow('instagram.com/other');
+    expect((await verifyWebsite(store, lead, { status: 'social_only', socialUrls: ['https://www.instagram.com/maris'], search }, log())).website.status).toBe('social_only');
   });
 
   it('a failed report leaves the lead unsaved, and the limit is kept', async () => {

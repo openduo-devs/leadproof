@@ -4,6 +4,7 @@ import { parseArgs } from 'node:util';
 import { GuardError } from '../checks/guard.ts';
 import { checkWebsite } from '../checks/website.ts';
 import { createProviders } from '../leads/providers.ts';
+import { readSearchLog } from '../leads/search-log.ts';
 import { NotFoundError, Store } from '../leads/store.ts';
 import {
   addBusinesses, checkLead, findLeads, finishRun, readWorkFile, saveDraft, skipLead, StepError, verifyWebsite, zodLines, type FindSummary,
@@ -15,6 +16,8 @@ import { checkUrlReport } from './check-url.ts';
 const store = new Store();
 /** Set by the server. A server run may touch only its own run. */
 const onlyRun = process.env.APP_RUN_ID;
+/** Server runs must prove their searches. */
+const searchLog = (runId: string) => (onlyRun ? readSearchLog(store, runId) : undefined);
 const print = (value: unknown): void => void process.stdout.write(`${typeof value === 'string' ? value : JSON.stringify(value, null, 1)}\n`);
 
 const HELP = `${APP.name} commands
@@ -64,7 +67,8 @@ const brief = (l: Lead) => ({
   website: l.website.status === 'unknown' ? undefined : `${l.website.status} ${l.website.url ?? ''}`.trim(),
 });
 const found = (s: FindSummary) => ({ place: s.place, notes: s.notes, removed: s.removed, businesses: s.added.map(brief) });
-const evidenceLine = (e: Evidence): string => `${e.id} [${e.status}] ${e.check}: ${e.display}`;
+const evidenceLine = (e: Evidence): string =>
+  `${e.id} [${e.status}] ${e.check}: ${e.display}${e.check === 'broken_links' && e.details?.length ? ` Links: ${e.details.join(' ')}` : ''}`;
 
 async function main(command: string | undefined): Promise<void> {
   switch (command) {
@@ -90,7 +94,7 @@ async function main(command: string | undefined): Promise<void> {
     }
     case 'add': {
       const run = await openRun(need('run'));
-      return print(found(await addBusinesses(store, run, await readWorkFile(store, run.id, need('file')))));
+      return print(found(await addBusinesses(store, run, await readWorkFile(store, run.id, need('file')), searchLog(run.id))));
     }
     case 'verify': {
       const lead = await openLead();
@@ -100,7 +104,7 @@ async function main(command: string | undefined): Promise<void> {
       const next = await verifyWebsite(store, lead, {
         status: status.data, url: v.url, socialUrls: v.social,
         search: v.query && v.found ? { query: v.query, found: v.found, urls: v.result ?? [] } : undefined,
-      });
+      }, searchLog(lead.runId));
       return print({ id: next.id, website: next.website, evidence: (await store.evidence(next.id)).map(evidenceLine) });
     }
     case 'check': {

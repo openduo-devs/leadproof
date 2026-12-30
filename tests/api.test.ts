@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import type { FastifyInstance } from 'fastify';
 import { afterAll, afterEach, describe, expect, it } from 'vitest';
+import { readSearchLog } from '../src/leads/search-log.ts';
 import { projectRoot, Store } from '../src/leads/store.ts';
 import { buildApp, closeStaleRuns, type AppOptions } from '../src/server/app.ts';
 import { classifyFailure, claudeArgs, ClaudeRunner, type ClaudeRunnerOptions, type Runner } from '../src/server/claude-runner.ts';
@@ -83,6 +84,8 @@ describe('runs with a fake claude process', () => {
     expect(seen.args.join(' ')).not.toContain('pwned');
     expect(seen.cwd).toContain(id);
     expect((await api.call('GET', `/api/runs/${id}/events?after=${list.length}`)).status).toBe(204);
+    const log = readSearchLog(api.store, id);
+    expect([log.hasQuery('copper kettle harborview'), log.hasLink('http://directory.example.com/copper-kettle/'), log.hasLink('https://directory.example.com/other')]).toEqual([true, true, false]);
   });
 
   it('never skips permissions and allows only the project commands', () => {

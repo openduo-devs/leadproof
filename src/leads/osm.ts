@@ -88,7 +88,7 @@ export class OsmProvider implements LeadProvider {
     const scope = isArea ? '(area.a)' : `(${south - pad},${west - pad},${north + pad},${east + pad})`;
     const parts = tags.map((t) => `nwr["${t.key}"="${t.value}"]["name"]${scope};`).join('');
     const ql = `[out:json][timeout:30];${isArea ? `area(${3_600_000_000 + place.osm_id!})->.a;` : ''}(${parts});out center tags 300;`;
-    const body = await this.cached('overpass', ql, DAY, () => this.http(APP.osm.overpassUrl, { method: 'POST', body: new URLSearchParams({ data: ql }).toString() }));
+    const body = await this.cached('overpass', ql, DAY, () => this.overpass(ql));
     const parsed = z.object({ elements: z.array(z.unknown()) }).safeParse(body);
     if (!parsed.success) throw new ProviderError('BAD_ANSWER', 'OpenStreetMap sent an answer this tool could not read.');
     return parsed.data.elements.flatMap((raw) => {
@@ -96,6 +96,20 @@ export class OsmProvider implements LeadProvider {
       const business = el.success ? toBusiness(el.data) : null;
       return business ? [business] : [];
     });
+  }
+
+  private async overpass(ql: string): Promise<{ status: number; body: string }> {
+    const init = { method: 'POST' as const, body: new URLSearchParams({ data: ql }).toString() };
+    let failure: unknown;
+    for (const url of APP.osm.overpassUrls) {
+      try {
+        // Any answer counts, "too busy" included. Another server is no way around a limit.
+        return await this.http(url, init);
+      } catch (err) {
+        failure = err;
+      }
+    }
+    throw failure;
   }
 
   private async cached(kind: string, key: string, maxAge: number, load: () => Promise<{ status: number; body: string }>): Promise<unknown> {

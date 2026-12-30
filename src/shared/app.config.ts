@@ -29,7 +29,8 @@ export const APP = {
   },
   osm: {
     nominatimUrl: 'https://nominatim.openstreetmap.org/search',
-    overpassUrl: 'https://overpass-api.de/api/interpreter',
+    /** Public servers, tried in order. The next one is used only when a server cannot be reached. */
+    overpassUrls: ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'],
     attribution: '© OpenStreetMap contributors',
     attributionUrl: 'https://www.openstreetmap.org/copyright',
   },

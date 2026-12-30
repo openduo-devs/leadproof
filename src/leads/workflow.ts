@@ -9,6 +9,7 @@ import {
 import { cleanBusinesses, cleanPhone, contactScore, distanceMeters, isBusinessEmail, isDirectoryUrl, isSocialUrl, normalizeUrl } from './clean.ts';
 import { ProviderError, type FoundBusiness, type LeadProvider } from './provider.ts';
 import { rankLead } from './rank.ts';
+import type { SearchLog } from './search-log.ts';
 import { now, summarize, type Store } from './store.ts';
 
 /** An expected failure with a message for the person or for Claude. */
@@ -54,9 +55,10 @@ export async function findLeads(store: Store, run: Run, providers: LeadProvider[
   return { place, added: await createLeads(store, run, pool), removed, notes };
 }
 
-export async function addBusinesses(store: Store, run: Run, json: unknown): Promise<FindSummary> {
+export async function addBusinesses(store: Store, run: Run, json: unknown, log?: SearchLog): Promise<FindSummary> {
   const parsed = AddedBusinesses.safeParse(json);
   if (!parsed.success) throw new StepError(`The file does not match the expected format:\n${zodLines(parsed.error)}`);
+  requireSeen(log, parsed.data.map((b) => b.sourceUrl));
   const notes: string[] = [];
   const found = parsed.data.map((b): FoundBusiness => {
     const { sourceUrl, websiteUrl, email, phone, ...rest } = b;
@@ -76,6 +78,12 @@ export async function addBusinesses(store: Store, run: Run, json: unknown): Prom
   const added = await createLeads(store, run, kept.slice(0, room));
   await store.addEvent(run.id, { type: 'businesses_found', count: added.length, provider: 'Web search' });
   return { place: null, added, removed, notes };
+}
+
+/** Refuses links that no search returned. */
+function requireSeen(log: SearchLog | undefined, urls: string[]): void {
+  const unseen = log ? urls.filter((u) => !log.hasLink(u)) : [];
+  if (unseen.length) throw new StepError(`These links were not in any search result of this run:\n${unseen.join('\n')}\nCopy links exactly from the results. Never write one from memory.`);
 }
 
 const comparable = (l: Lead): Pick<FoundBusiness, 'name' | 'phone' | 'location' | 'websiteUrl'> => ({
@@ -114,7 +122,7 @@ export interface VerifyInput {
 const nextEvidenceNumber = (evidence: Evidence[]): number => Math.max(0, ...evidence.map((e) => Number(e.id.slice(1)))) + 1;
 
 /** Records whether a business has a website. "none_found" and "social_only" need a recorded web search. */
-export async function verifyWebsite(store: Store, lead: Lead, input: VerifyInput): Promise<Lead> {
+export async function verifyWebsite(store: Store, lead: Lead, input: VerifyInput, log?: SearchLog): Promise<Lead> {
   requireOpen(lead);
   const url = normalizeUrl(input.url) ?? undefined;
   if (input.status === 'has_website') {
@@ -126,8 +134,12 @@ export async function verifyWebsite(store: Store, lead: Lead, input: VerifyInput
   if (input.search) {
     const note = WebSearchNote.safeParse(input.search);
     if (!note.success) throw new StepError(`The search details are not valid:\n${zodLines(note.error)}`);
+    const missing = log ? note.data.query.split(';').map((q) => q.trim()).filter((q) => q && !log.hasQuery(q)) : [];
+    if (missing.length) throw new StepError(`This run made no web search for: ${missing.join(' and ')}. Pass --query with the exact words you searched, with ; between two searches.`);
+    requireSeen(log, note.data.urls);
     searches.push(note.data);
   }
+  requireSeen(log, (input.socialUrls ?? []).filter((u) => !lead.website.socialUrls.includes(u)));
   const socialUrls = [...new Set([...lead.website.socialUrls, ...(input.socialUrls ?? [])])].filter(isSocialUrl).slice(0, 6);
   if (input.status === 'none_found' || input.status === 'social_only') {
     if (!searches.length) throw new StepError('Search the web for the name and city first, then pass --query, --found and any --result links.');
