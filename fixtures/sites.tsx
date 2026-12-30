@@ -135,7 +135,7 @@ export async function startSite(kind: SiteKind, options: { target?: string } = {
         // The main picture arrives late and is heavy, so the lab test sees a slow page.
         if (url === '/hero.css') return void setTimeout(() => send(200, 'main{padding:20px}', 'text/css'), 2500);
         if (url === '/') return void setTimeout(() => send(200, html(
-          <Doc title="Slow Site Cafe Harborview" head={<><link rel="stylesheet" href="/hero.css" /><script src="/big.js" /></>}><main><h1>Slow Site Cafe</h1><p>Coffee and lunch by the water in Harborview, open for breakfast too. Our kitchen uses local fish and vegetables, and the terrace looks out over the bay.</p></main></Doc>)), 800);
+          <Doc title="Saltmarsh Cafe, coffee and lunch in Harborview" head={<><link rel="stylesheet" href="/hero.css" /><script src="/big.js" /></>}><main><h1>Saltmarsh Cafe</h1><p>Coffee and lunch by the water in Harborview, open for breakfast too. Our kitchen uses local fish and vegetables, and the terrace looks out over the bay.</p></main></Doc>)), 800);
         if (url === '/big.js') return send(200, `/*${'x'.repeat(1_800_000)}*/`, 'text/javascript');
         return send(404, 'none');
       case 'bad-mobile': return url === '/' ? send(200, html(<BadMobile />)) : send(404, 'none');
