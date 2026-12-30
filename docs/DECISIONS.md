@@ -78,3 +78,4 @@ Not tested:
 
 ## After the first install on a Mac
 - **`npm run setup` is a small script** that removes `npm_config_allow_scripts` from the environment before installing. Recent npm versions stop with `EALLOWSCRIPTS` when that variable is set. npm then uses `package.json` and `.npmrc`, so no extra install scripts are allowed.
+- **Commands start with `node --import tsx`** instead of the `tsx` program, which opens a local pipe that Claude Code's sandbox refuses on a Mac.

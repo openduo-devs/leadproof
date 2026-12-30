@@ -83,6 +83,16 @@ Any run error code in `docs/API.md` works.
 
 **OpenStreetMap usage policy, please make this easy to see.** The public Nominatim service asks tools like this one to point their users to its policy: https://operations.osmfoundation.org/policies/nominatim/. In short: at most one request a second, a User-Agent that identifies the app, cached results, visible credit, and no bulk use. The code already does this. Anyone who publishes a fork or runs it a lot should set `contactUrl` in `src/shared/app.config.ts`, so OpenStreetMap can reach them, and use their own Nominatim or Overpass server for heavy use.
 
+## If Claude Code's sandbox is on
+
+Inside Claude Code, the sandbox stops the website checks: they start Chromium, open a local port and visit arbitrary websites. The user can let only this tool's commands run outside it, by adding this to `.claude/settings.local.json` in the project (git ignores that file):
+
+```json
+{ "sandbox": { "excludedCommands": ["npm run -s lp -- *"] } }
+```
+
+This is the user's choice, so the project does not ship it. Runs started through `npm run dev` do not load the user's personal settings, so a sandbox turned on there does not affect them.
+
 ## Renaming the tool
 
 npm and Claude Code need a fixed name, so change it in these places:
