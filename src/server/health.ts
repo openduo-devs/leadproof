@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process';
+import { googleKey } from '../leads/google-places.ts';
 import { browserReady } from '../checks/browser.ts';
 import { APP, type Health } from '../shared/index.ts';
 
@@ -66,6 +67,8 @@ export async function getHealth(mock: boolean, command: ClaudeCommand = CLAUDE, 
   return {
     app: APP.name, version: APP.version, mock,
     ready: Boolean(n.ok && claude.installed.ok && claude.signedIn.ok !== false && browser.ok),
-    node: n, claudeInstalled: claude.installed, claudeSignedIn: claude.signedIn, browser, activeRunId,
+    node: n, claudeInstalled: claude.installed, claudeSignedIn: claude.signedIn, browser,
+    googleMaps: googleKey() ? { ok: true, detail: 'A key is set. It has not been tested.' } : { ok: null, detail: 'Optional, not set up.' },
+    activeRunId,
   };
 }

@@ -25,6 +25,7 @@ export const mockHealth = (runner: Runner): Health => ({
   claudeInstalled: { ok: true, detail: 'Mock mode, Claude is not used' },
   claudeSignedIn: { ok: true, detail: 'Mock mode, Claude is not used' },
   browser: { ok: true, detail: 'Mock mode, the browser is not used' },
+  googleMaps: { ok: null, detail: 'Mock mode, Google is not used' },
   activeRunId: runner.activeRunId,
 });
 
@@ -79,7 +80,7 @@ export class MockRunner implements Runner {
   private async play(run: Run, active: { cancelled: boolean }, fail: ErrorCode | null): Promise<void> {
     const { store } = this;
     const pause = async (): Promise<boolean> => { await sleep(this.stepMs); return !active.cancelled; };
-    const samples = await sampleLeads(this.samples);
+    const samples = (await sampleLeads(this.samples)).filter((l) => run.input.leadType === 'any' || l.website.status !== 'has_website');
     const total = fail === 'NO_LEADS_FOUND' || fail === 'NO_INTERNET' ? 0 : Math.min(run.input.limit, samples.length, fail ? 1 : Infinity);
     if (!(await pause())) return;
     if (fail !== 'NO_INTERNET') {

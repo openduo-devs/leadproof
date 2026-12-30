@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
+import { GOOGLE_KEY } from '../leads/google-places.ts';
 import { recordSearch } from '../leads/search-log.ts';
 import { projectRoot, type Store } from '../leads/store.ts';
 import { APP, type ApiErrorBody, type ErrorCode, type Run, type RunInput } from '../shared/index.ts';
@@ -126,7 +127,7 @@ export class ClaudeRunner implements Runner {
         // Arguments are passed as a list and the prompt through stdin, so no shell ever sees user input.
         const child = spawn(command.file, [...command.args, ...claudeArgs(c.turnsBase + c.turnsPerLead * input.limit)], {
           cwd: this.store.runDir(run.id),
-          env: { ...process.env, APP_RUN_ID: run.id, APP_DATA_DIR: this.store.dir, BASH_DEFAULT_TIMEOUT_MS: '300000', BASH_MAX_TIMEOUT_MS: '600000' },
+          env: { ...process.env, [GOOGLE_KEY]: undefined, APP_RUN_ID: run.id, APP_DATA_DIR: this.store.dir, BASH_DEFAULT_TIMEOUT_MS: '300000', BASH_MAX_TIMEOUT_MS: '600000' },
           stdio: ['pipe', 'pipe', 'pipe'],
           detached: process.platform !== 'win32', // its own group, so cancel also stops the browser
           windowsHide: true,

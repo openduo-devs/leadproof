@@ -27,6 +27,11 @@ export const APP = {
     /** Minimum gap between requests this tool starts to one host. */
     hostGapMs: 700,
   },
+  google: {
+    searchUrl: 'https://places.googleapis.com/v1/places:searchText',
+    /** Each request can cost the user money once Google's free monthly amount is used. */
+    maxRequestsPerRun: 3,
+  },
   osm: {
     nominatimUrl: 'https://nominatim.openstreetmap.org/search',
     /** Public servers, tried in order. The next one is used only when a server cannot be reached. */

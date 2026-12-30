@@ -79,3 +79,12 @@ Not tested:
 ## After the first install on a Mac
 - **`npm run setup` is a small script** that removes `npm_config_allow_scripts` from the environment before installing. Recent npm versions stop with `EALLOWSCRIPTS` when that variable is set. npm then uses `package.json` and `.npmrc`, so no extra install scripts are allowed.
 - **Commands start with `node --import tsx`** instead of the `tsx` program, which opens a local pipe that Claude Code's sandbox refuses on a Mac.
+
+## No-website mode and Google Maps
+- **`leadType: "no_website"`** saves only businesses for which no website was found. Up to ten with a listed website stay in the run as possible competitors for the report.
+- **Google Maps is never scraped.** The official Places API is used, only with the user's own key.
+- **Google's results are never written to disk.** Its terms forbid saving names and addresses and creating content from them. The `suggest` command only prints hints. Claude then searches the web, and a business is saved only with what that other source shows. Google links are refused as a source.
+- **This is a cautious reading of the terms, not legal advice.** The names Claude searches for still show up in the run's search record, and Google also restricts use in listings or directory services. So the feature is off unless a key is set.
+- **The key is read only from `.env`** by the command itself. It is removed from the environment that Claude gets and never returned by the API.
+- **Three requests per run at most**, because each one can cost money.
+- **Tested:** one real server run in no-website mode saved 2 leads. Google was reached with a made-up key and refused it, as expected. Not tested: Google suggestions with a working key.

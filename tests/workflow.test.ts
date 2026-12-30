@@ -100,6 +100,25 @@ describe.concurrent('workflow', () => {
     expect((await verifyWebsite(store, lead, { status: 'social_only', socialUrls: ['https://www.instagram.com/maris'], search }, log())).website.status).toBe('social_only');
   });
 
+  it('no-website mode keeps listed websites only as competitors', async () => {
+    const store = new Store(tmp());
+    const run = await store.createRun({ ...input, leadType: 'no_website' }, 'terminal');
+    await findLeads(store, run, [provider([biz('Has Site', { websiteUrl: 'https://has.example.com/', phone: '555 010 0100' }), biz('Maris Upholstery')])]);
+    const [target, other] = await store.leads(run.id);
+    expect([target?.name, other?.name]).toEqual(['Maris Upholstery', 'Has Site']);
+    const withSite = await verifyWebsite(store, other!, { status: 'has_website', url: 'https://has.example.com/' });
+    await expect(checkLead(store, withSite, async () => { throw new Error('must not run'); })).rejects.toThrow('only for businesses without a website');
+    const ready = await verifyWebsite(store, target!, { status: 'none_found', search });
+    const saved = await saveDraft(store, ready, noSite('E01'), noReport);
+    expect(saved.noWebsite?.competitors.map((c) => c.name)).toEqual(['Has Site']);
+  });
+
+  it('refuses Google Maps as the source of a saved business', async () => {
+    const { store, run } = await setup([]);
+    for (const sourceUrl of ['https://www.google.com/maps/place/x', 'https://maps.app.goo.gl/abc', 'https://maps.google.co.uk/?q=x'])
+      await expect(addBusinesses(store, run, [{ name: 'Map Shop', sourceUrl }]), sourceUrl).rejects.toThrow('Google does not allow');
+  });
+
   it('a failed report leaves the lead unsaved, and the limit is kept', async () => {
     const { store, leads } = await setup([biz('Shop One'), biz('Shop Two'), biz('Shop Three')]);
     const ready = await Promise.all(leads.map((l) => verifyWebsite(store, l, { status: 'none_found', search })));

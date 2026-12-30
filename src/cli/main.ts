@@ -1,8 +1,11 @@
 /** Commands used by the skill, plus "check-url" and "doctor" for people. */
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { GuardError } from '../checks/guard.ts';
 import { checkWebsite } from '../checks/website.ts';
+import { googleKey, googleSuggestions } from '../leads/google-places.ts';
+import { ProviderError } from '../leads/provider.ts';
 import { createProviders } from '../leads/providers.ts';
 import { readSearchLog } from '../leads/search-log.ts';
 import { NotFoundError, Store } from '../leads/store.ts';
@@ -21,9 +24,11 @@ const searchLog = (runId: string) => (onlyRun ? readSearchLog(store, runId) : un
 const print = (value: unknown): void => void process.stdout.write(`${typeof value === 'string' ? value : JSON.stringify(value, null, 1)}\n`);
 
 const HELP = `${APP.name} commands
-  start   --city C --type T --service S [--limit N]      begin a run (not used in server runs)
+  start   --city C --type T --service S [--limit N] [--no-website]
+                                                         begin a run (not used in server runs)
   info    --run R                                        input, progress and leads of a run
   find    --run R [--tags craft=plumber,shop=trade]      look up businesses in OpenStreetMap
+  suggest --run R                                        live Google Maps hints, once per run, needs a key
   add     --run R --file work/add.json                   add businesses found with web search
   verify  --lead L --status has_website --url U
           --lead L --status none_found|social_only --query Q --found F [--result U]... [--social U]...
@@ -41,7 +46,7 @@ const { values: v, positionals } = parseArgs({
     run: { type: 'string' }, lead: { type: 'string' }, city: { type: 'string' }, type: { type: 'string' }, service: { type: 'string' },
     limit: { type: 'string' }, tags: { type: 'string' }, file: { type: 'string' }, status: { type: 'string' }, url: { type: 'string' },
     query: { type: 'string' }, found: { type: 'string' }, result: { type: 'string', multiple: true }, social: { type: 'string', multiple: true },
-    reason: { type: 'string' }, 'skip-speed': { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
+    reason: { type: 'string' }, 'no-website': { type: 'boolean' }, 'skip-speed': { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
   },
 });
 
@@ -75,7 +80,7 @@ async function main(command: string | undefined): Promise<void> {
     case 'start': {
       if (onlyRun) throw new StepError(`This is a server run. Use --run ${onlyRun}.`);
       const settings = await store.settings();
-      const input = RunInput.parse({ city: v.city, businessType: v.type, service: v.service ?? (settings.service || undefined), ...(v.limit ? { limit: Number(v.limit) } : {}) });
+      const input = RunInput.parse({ city: v.city, businessType: v.type, service: v.service ?? (settings.service || undefined), ...(v.limit ? { limit: Number(v.limit) } : {}), leadType: v['no-website'] ? 'no_website' : 'any' });
       const run = await store.createRun(input, 'terminal');
       return print({ run: run.id, input, folder: store.runDir(run.id), workFolder: store.workDir(run.id), sender: settings });
     }
@@ -91,6 +96,26 @@ async function main(command: string | undefined): Promise<void> {
       const run = await openRun(need('run'));
       const tags = v.tags?.split(',').map((t) => t.trim()).filter(Boolean);
       return print(found(await findLeads(store, run, createProviders(store.cacheDir()), tags)));
+    }
+    case 'suggest': {
+      const run = await openRun(need('run'));
+      const key = googleKey();
+      if (!key) return print('Google Maps is not set up. This is optional, so carry on without it.');
+      const used = path.join(store.runDir(run.id), 'google-used.json');
+      if (existsSync(used)) throw new StepError('Google Maps was already asked in this run. Carry on without it.');
+      await store.write(used, { used: true });
+      try {
+        const all = await googleSuggestions(run.input, key);
+        const list = run.input.leadType === 'no_website' ? all.filter((s) => !s.websiteListed) : all;
+        return print({
+          source: 'Google Maps',
+          rule: 'Hints only. Never copy these details into a file. Search the web for each business and add it with what that search shows.',
+          suggestions: list,
+        });
+      } catch (err) {
+        if (err instanceof ProviderError) return print(`Google Maps: ${err.message} Carry on without it.`);
+        throw err;
+      }
     }
     case 'add': {
       const run = await openRun(need('run'));
@@ -146,7 +171,7 @@ async function main(command: string | undefined): Promise<void> {
     }
     case 'doctor': {
       const h = await getHealth(false);
-      for (const [name, item] of [['Node.js', h.node], ['Claude Code', h.claudeInstalled], ['Claude sign-in', h.claudeSignedIn], ['Browser', h.browser]] as const)
+      for (const [name, item] of [['Node.js', h.node], ['Claude Code', h.claudeInstalled], ['Claude sign-in', h.claudeSignedIn], ['Browser', h.browser], ['Google Maps (optional)', h.googleMaps]] as const)
         print(`${item.ok ? 'ok     ' : item.ok === null ? 'unknown' : 'missing'}  ${name}: ${item.detail}`);
       print(h.ready ? 'Ready. Start with: npm run dev' : 'Not ready yet. Fix the items marked "missing".');
       return;

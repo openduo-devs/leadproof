@@ -215,6 +215,16 @@ describe('every endpoint on mock data', () => {
     expect((await slow.call('POST', `/api/runs/${running}/cancel`)).json).toMatchObject({ status: 'cancelled' });
   });
 
+  it('mock no-website runs return only that kind of lead', async () => {
+    const api = await mock();
+    const id = await start(api, { ...input, leadType: 'no_website' });
+    await events(api, id);
+    const run = await detail(api, id);
+    expect(run.input.leadType).toBe('no_website');
+    expect(run.leads.map((l) => l.websiteStatus).sort()).toEqual(['none_found', 'social_only']);
+    expect((await api.call('POST', '/api/runs', { ...input, leadType: 'other' })).status).toBe(400);
+  });
+
   it('settings and lead edits are saved and checked', async () => {
     const api = await mock();
     const settings = { name: 'Ana', business: 'Ana Co', service: 'Booking systems', contact: 'ana@example.com' };

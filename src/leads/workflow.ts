@@ -6,7 +6,7 @@ import {
   AddedBusinesses, APP, Draft, RuleError, suggestProblems, validateDraft, WebSearchNote,
   type Competitor, type Evidence, type Lead, type Problem, type Run, type WebsiteStatus,
 } from '../shared/index.ts';
-import { cleanBusinesses, cleanPhone, contactScore, distanceMeters, isBusinessEmail, isDirectoryUrl, isSocialUrl, normalizeUrl } from './clean.ts';
+import { cleanBusinesses, cleanPhone, contactScore, distanceMeters, isBusinessEmail, isDirectoryUrl, isGoogleUrl, isSocialUrl, normalizeUrl } from './clean.ts';
 import { ProviderError, type FoundBusiness, type LeadProvider } from './provider.ts';
 import { rankLead } from './rank.ts';
 import type { SearchLog } from './search-log.ts';
@@ -51,7 +51,12 @@ export async function findLeads(store: Store, run: Run, providers: LeadProvider[
   if (offline === providers.length && !found.length) notes.push('No source could be reached. Businesses can still be added from a web search.');
   if (place) await store.saveRun({ ...(await store.run(run.id)), place });
   const { kept, removed } = cleanBusinesses(found, (await store.leads(run.id)).map(comparable));
-  const pool = kept.sort((a, b) => contactScore(b) - contactScore(a)).slice(0, poolSize(run.input.limit));
+  const sorted = kept.sort((a, b) => contactScore(b) - contactScore(a));
+  const noSiteOnly = run.input.leadType === 'no_website';
+  // Businesses with a listed website cannot be leads in this mode. A few stay as nearby competitors.
+  const pool = noSiteOnly
+    ? [...sorted.filter((b) => !b.websiteUrl).slice(0, poolSize(run.input.limit)), ...sorted.filter((b) => b.websiteUrl).slice(0, 10)]
+    : sorted.slice(0, poolSize(run.input.limit));
   return { place, added: await createLeads(store, run, pool), removed, notes };
 }
 
@@ -59,6 +64,8 @@ export async function addBusinesses(store: Store, run: Run, json: unknown, log?:
   const parsed = AddedBusinesses.safeParse(json);
   if (!parsed.success) throw new StepError(`The file does not match the expected format:\n${zodLines(parsed.error)}`);
   requireSeen(log, parsed.data.map((b) => b.sourceUrl));
+  const google = parsed.data.filter((b) => isGoogleUrl(b.sourceUrl));
+  if (google.length) throw new StepError(`Google does not allow its Maps details to be saved. Give another source for: ${google.map((b) => b.name).join(', ')}`);
   const notes: string[] = [];
   const found = parsed.data.map((b): FoundBusiness => {
     const { sourceUrl, websiteUrl, email, phone, ...rest } = b;
@@ -171,6 +178,7 @@ export type Checker = (url: string, options: CheckOptions) => Promise<CheckResul
 export async function checkLead(store: Store, lead: Lead, checker: Checker, options: Partial<CheckOptions> = {}): Promise<{ lead: Lead; result: CheckResult; suggested: Problem[] }> {
   requireOpen(lead);
   if (lead.website.status !== 'has_website' || !lead.website.url) throw new StepError('Set the website status to has_website with a --url before checking.');
+  if ((await store.run(lead.runId)).input.leadType === 'no_website') throw new StepError('This run is only for businesses without a website. Skip this one.');
   const old = await store.evidence(lead.id);
   await store.addEvent(lead.runId, { type: 'check_started', leadId: lead.id, name: lead.name });
   const result = await checker(lead.website.url, { shotsDir: store.shotsDir(lead.id), firstId: nextEvidenceNumber(old), ...options });
@@ -206,6 +214,7 @@ export async function saveDraft(store: Store, lead: Lead, json: unknown, makeRep
   if (savedCount >= run.input.limit) throw new StepError(`This run already has its ${run.input.limit} leads. Run "finish".`);
   const draft = Draft.safeParse(json);
   if (!draft.success) throw new RuleError(zodLines(draft.error).split('\n'));
+  if (run.input.leadType === 'no_website' && draft.data.type !== 'no_website') throw new StepError('This run is only for businesses without a website. Skip this one.');
   const evidence = await store.evidence(lead.id);
   const settings = await store.settings();
   const problems = validateDraft(draft.data, {
