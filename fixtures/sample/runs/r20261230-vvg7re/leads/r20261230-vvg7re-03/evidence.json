@@ -1,0 +1,242 @@
+[
+  {
+    "id": "E01",
+    "check": "reachable",
+    "status": "ok",
+    "value": true,
+    "display": "The website opened.",
+    "method": "browser",
+    "url": "https://harborviewbikes.example.com/",
+    "capturedAt": "2026-12-30T07:22:15.154Z"
+  },
+  {
+    "id": "E03",
+    "check": "screenshot_mobile",
+    "status": "info",
+    "value": "mobile.jpg",
+    "display": "How the home page looked on a phone.",
+    "method": "browser",
+    "url": "https://harborviewbikes.example.com/",
+    "screenshot": "mobile.jpg",
+    "capturedAt": "2026-12-30T07:22:15.892Z"
+  },
+  {
+    "id": "E04",
+    "check": "screenshot_desktop",
+    "status": "info",
+    "value": "desktop.jpg",
+    "display": "How the home page looked on a computer.",
+    "method": "browser",
+    "url": "https://harborviewbikes.example.com/",
+    "screenshot": "desktop.jpg",
+    "capturedAt": "2026-12-30T07:22:16.561Z"
+  },
+  {
+    "id": "E05",
+    "check": "viewport",
+    "status": "ok",
+    "value": true,
+    "display": "The page is set up to fit phone screens.",
+    "method": "browser",
+    "url": "https://harborviewbikes.example.com/",
+    "capturedAt": "2026-12-30T07:22:16.565Z"
+  },
+  {
+    "id": "E06",
+    "check": "sideways_scroll",
+    "status": "ok",
+    "value": 0,
+    "unit": "px",
+    "display": "The page fits the width of a phone screen.",
+    "method": "browser",
+    "url": "https://harborviewbikes.example.com/",
+    "capturedAt": "2026-12-30T07:22:16.565Z"
+  },
+  {
+    "id": "E07",
+    "check": "text_size",
+    "status": "ok",
+    "value": 0,
+    "unit": "%",
+    "display": "Most text is large enough to read on a phone.",
+    "method": "browser",
+    "url": "https://harborviewbikes.example.com/",
+    "capturedAt": "2026-12-30T07:22:16.565Z"
+  },
+  {
+    "id": "E08",
+    "check": "page_title",
+    "status": "ok",
+    "value": "Harborview Bikes repairs and hire",
+    "display": "The home page has a name that search results can show.",
+    "method": "browser",
+    "url": "https://harborviewbikes.example.com/",
+    "capturedAt": "2026-12-30T07:22:16.565Z"
+  },
+  {
+    "id": "E09",
+    "check": "meta_description",
+    "status": "ok",
+    "value": "Bike repairs and hire in Harborview.",
+    "display": "The home page has a short summary for search results.",
+    "method": "browser",
+    "url": "https://harborviewbikes.example.com/",
+    "capturedAt": "2026-12-30T07:22:16.565Z"
+  },
+  {
+    "id": "E10",
+    "check": "phone_link",
+    "status": "ok",
+    "value": "linked",
+    "display": "The phone number can be tapped to call.",
+    "method": "browser",
+    "url": "https://harborviewbikes.example.com/",
+    "capturedAt": "2026-12-30T07:22:16.566Z"
+  },
+  {
+    "id": "E11",
+    "check": "contact_form",
+    "status": "problem",
+    "value": false,
+    "display": "We did not find a contact form on the home page.",
+    "method": "browser",
+    "url": "https://harborviewbikes.example.com/",
+    "details": [
+      "https://harborviewbikes.example.com/"
+    ],
+    "capturedAt": "2026-12-30T07:22:16.566Z"
+  },
+  {
+    "id": "E12",
+    "check": "address",
+    "status": "problem",
+    "value": false,
+    "display": "We did not find a street address on the home page.",
+    "method": "browser",
+    "url": "https://harborviewbikes.example.com/",
+    "details": [
+      "https://harborviewbikes.example.com/"
+    ],
+    "capturedAt": "2026-12-30T07:22:16.566Z"
+  },
+  {
+    "id": "E13",
+    "check": "directions",
+    "status": "problem",
+    "value": false,
+    "display": "We did not find a map or directions link on the home page.",
+    "method": "browser",
+    "url": "https://harborviewbikes.example.com/",
+    "details": [
+      "https://harborviewbikes.example.com/"
+    ],
+    "capturedAt": "2026-12-30T07:22:16.566Z"
+  },
+  {
+    "id": "E14",
+    "check": "opening_hours",
+    "status": "problem",
+    "value": false,
+    "display": "We did not find opening hours written on the home page.",
+    "method": "browser",
+    "url": "https://harborviewbikes.example.com/",
+    "details": [
+      "https://harborviewbikes.example.com/"
+    ],
+    "capturedAt": "2026-12-30T07:22:16.566Z"
+  },
+  {
+    "id": "E15",
+    "check": "booking_link",
+    "status": "problem",
+    "value": false,
+    "display": "We did not find a way to book, order or ask for a time on the home page.",
+    "method": "browser",
+    "url": "https://harborviewbikes.example.com/",
+    "details": [
+      "https://harborviewbikes.example.com/"
+    ],
+    "capturedAt": "2026-12-30T07:22:16.566Z"
+  },
+  {
+    "id": "E16",
+    "check": "broken_links",
+    "status": "problem",
+    "value": 3,
+    "unit": "links",
+    "display": "3 of the 4 links we tested led to an error page.",
+    "method": "http",
+    "url": "https://harborviewbikes.example.com/",
+    "details": [
+      "https://harborviewbikes.example.com/repairs",
+      "https://harborviewbikes.example.com/hire",
+      "https://harborviewbikes.example.com/shop"
+    ],
+    "capturedAt": "2026-12-30T07:22:20.917Z"
+  },
+  {
+    "id": "E17",
+    "check": "main_content_time",
+    "status": "ok",
+    "value": 0.6,
+    "unit": "s",
+    "display": "In a lab test that imitates a mid-range phone on a slow mobile connection, the main content took about 0.6 seconds to appear.",
+    "method": "lab_test",
+    "url": "https://harborviewbikes.example.com/",
+    "capturedAt": "2026-12-30T07:22:24.125Z"
+  },
+  {
+    "id": "E18",
+    "check": "performance_score",
+    "status": "ok",
+    "value": 100,
+    "unit": "/100",
+    "display": "In a lab test that imitates a mid-range phone on a slow mobile connection, the page scored 100 out of 100 for speed.",
+    "method": "lab_test",
+    "url": "https://harborviewbikes.example.com/",
+    "capturedAt": "2026-12-30T07:22:24.125Z"
+  },
+  {
+    "id": "E19",
+    "check": "first_content_time",
+    "status": "info",
+    "value": 0.6,
+    "unit": "s",
+    "display": "In a lab test that imitates a mid-range phone on a slow mobile connection, something first appeared after about 0.6 seconds.",
+    "method": "lab_test",
+    "url": "https://harborviewbikes.example.com/",
+    "capturedAt": "2026-12-30T07:22:24.125Z"
+  },
+  {
+    "id": "E20",
+    "check": "speed_index",
+    "status": "info",
+    "value": 0.6,
+    "unit": "s",
+    "display": "In a lab test that imitates a mid-range phone on a slow mobile connection, the visible part of the page filled in after about 0.6 seconds.",
+    "method": "lab_test",
+    "url": "https://harborviewbikes.example.com/",
+    "capturedAt": "2026-12-30T07:22:24.125Z"
+  },
+  {
+    "id": "E21",
+    "check": "blocking_time",
+    "status": "info",
+    "value": 0,
+    "unit": "ms",
+    "display": "In a lab test that imitates a mid-range phone on a slow mobile connection, the page was too busy to respond for about 0 milliseconds.",
+    "method": "lab_test",
+    "url": "https://harborviewbikes.example.com/",
+    "capturedAt": "2026-12-30T07:22:24.125Z"
+  },
+  {
+    "id": "E22",
+    "check": "layout_shift",
+    "status": "info",
+    "value": 0,
+    "display": "How much the page jumped around while loading, where 0 means not at all.",
+    "method": "lab_test",
+    "url": "https://harborviewbikes.example.com/",
+    "capturedAt": "2026-12-30T07:22:24.125Z"
+  }
+]

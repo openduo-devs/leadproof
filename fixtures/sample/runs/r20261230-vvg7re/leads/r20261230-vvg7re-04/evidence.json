@@ -1,0 +1,167 @@
+[
+  {
+    "id": "E01",
+    "check": "reachable",
+    "status": "ok",
+    "value": true,
+    "display": "The website opened.",
+    "method": "browser",
+    "url": "https://alderandfinch.example.com/",
+    "capturedAt": "2026-12-30T07:22:47.752Z"
+  },
+  {
+    "id": "E03",
+    "check": "screenshot_mobile",
+    "status": "info",
+    "value": "mobile.jpg",
+    "display": "How the home page looked on a phone.",
+    "method": "browser",
+    "url": "https://alderandfinch.example.com/",
+    "screenshot": "mobile.jpg",
+    "capturedAt": "2026-12-30T07:22:48.491Z"
+  },
+  {
+    "id": "E04",
+    "check": "screenshot_desktop",
+    "status": "info",
+    "value": "desktop.jpg",
+    "display": "How the home page looked on a computer.",
+    "method": "browser",
+    "url": "https://alderandfinch.example.com/",
+    "screenshot": "desktop.jpg",
+    "capturedAt": "2026-12-30T07:22:51.257Z"
+  },
+  {
+    "id": "E05",
+    "check": "viewport",
+    "status": "ok",
+    "value": true,
+    "display": "The page is set up to fit phone screens.",
+    "method": "browser",
+    "url": "https://alderandfinch.example.com/",
+    "capturedAt": "2026-12-30T07:22:51.263Z"
+  },
+  {
+    "id": "E06",
+    "check": "sideways_scroll",
+    "status": "ok",
+    "value": 0,
+    "unit": "px",
+    "display": "The page fits the width of a phone screen.",
+    "method": "browser",
+    "url": "https://alderandfinch.example.com/",
+    "capturedAt": "2026-12-30T07:22:51.263Z"
+  },
+  {
+    "id": "E07",
+    "check": "text_size",
+    "status": "ok",
+    "value": 0,
+    "unit": "%",
+    "display": "Most text is large enough to read on a phone.",
+    "method": "browser",
+    "url": "https://alderandfinch.example.com/",
+    "capturedAt": "2026-12-30T07:22:51.263Z"
+  },
+  {
+    "id": "E08",
+    "check": "page_title",
+    "status": "ok",
+    "value": "Alder & Finch Bakery, bread and cakes in Harborview",
+    "display": "The home page has a name that search results can show.",
+    "method": "browser",
+    "url": "https://alderandfinch.example.com/",
+    "capturedAt": "2026-12-30T07:22:51.263Z"
+  },
+  {
+    "id": "E09",
+    "check": "meta_description",
+    "status": "ok",
+    "value": "Fresh bread, cakes and coffee on Mill Street in Harborview.",
+    "display": "The home page has a short summary for search results.",
+    "method": "browser",
+    "url": "https://alderandfinch.example.com/",
+    "capturedAt": "2026-12-30T07:22:51.263Z"
+  },
+  {
+    "id": "E10",
+    "check": "phone_link",
+    "status": "ok",
+    "value": "linked",
+    "display": "The phone number can be tapped to call.",
+    "method": "browser",
+    "url": "https://alderandfinch.example.com/",
+    "capturedAt": "2026-12-30T07:22:51.263Z"
+  },
+  {
+    "id": "E11",
+    "check": "contact_form",
+    "status": "ok",
+    "value": true,
+    "display": "There is a contact form.",
+    "method": "browser",
+    "url": "https://alderandfinch.example.com/contact",
+    "capturedAt": "2026-12-30T07:22:51.263Z"
+  },
+  {
+    "id": "E12",
+    "check": "address",
+    "status": "ok",
+    "value": "12 Mill Street, Harborview",
+    "display": "An address is shown.",
+    "method": "browser",
+    "url": "https://alderandfinch.example.com/",
+    "capturedAt": "2026-12-30T07:22:51.263Z"
+  },
+  {
+    "id": "E13",
+    "check": "directions",
+    "status": "ok",
+    "value": "https://www.openstreetmap.org/#map=18/0/0",
+    "display": "There is a map or directions link.",
+    "method": "browser",
+    "url": "https://alderandfinch.example.com/",
+    "capturedAt": "2026-12-30T07:22:51.263Z"
+  },
+  {
+    "id": "E14",
+    "check": "opening_hours",
+    "status": "ok",
+    "value": "directions Monday to Saturday 7:00am - 4:00pm",
+    "display": "Opening hours are shown.",
+    "method": "browser",
+    "url": "https://alderandfinch.example.com/",
+    "capturedAt": "2026-12-30T07:22:51.263Z"
+  },
+  {
+    "id": "E15",
+    "check": "booking_link",
+    "status": "ok",
+    "value": "https://alderandfinch.example.com/order",
+    "display": "There is a way to book, order or ask for a time online.",
+    "method": "browser",
+    "url": "https://alderandfinch.example.com/",
+    "capturedAt": "2026-12-30T07:22:51.263Z"
+  },
+  {
+    "id": "E16",
+    "check": "broken_links",
+    "status": "ok",
+    "value": 0,
+    "unit": "links",
+    "display": "All 2 links we tested worked.",
+    "method": "http",
+    "url": "https://alderandfinch.example.com/",
+    "capturedAt": "2026-12-30T07:22:52.115Z"
+  },
+  {
+    "id": "E17",
+    "check": "performance_score",
+    "status": "unknown",
+    "value": null,
+    "display": "The speed test was turned off for this check.",
+    "method": "lab_test",
+    "url": "https://alderandfinch.example.com/",
+    "capturedAt": "2026-12-30T07:22:52.115Z"
+  }
+]

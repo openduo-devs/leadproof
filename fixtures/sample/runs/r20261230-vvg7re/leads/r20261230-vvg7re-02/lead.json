@@ -1,0 +1,82 @@
+{
+  "name": "Old Town Barbers",
+  "address": "31 Market Square, Harborview",
+  "phone": "(555) 010-0133",
+  "location": {
+    "lat": 10.202,
+    "lon": -30
+  },
+  "id": "r20261230-vvg7re-02",
+  "runId": "r20261230-vvg7re",
+  "businessType": "independent shops and trades",
+  "city": "Harborview",
+  "stage": "saved",
+  "sources": [
+    {
+      "provider": "openstreetmap",
+      "url": "https://map.example.com/node/2",
+      "retrievedAt": "2026-12-30T07:22:01.445Z",
+      "attribution": "© OpenStreetMap contributors"
+    }
+  ],
+  "website": {
+    "status": "has_website",
+    "url": "https://oldtownbarbers.example.com/",
+    "socialUrls": [],
+    "listedUrl": "https://oldtownbarbers.example.com/",
+    "searches": [],
+    "verifiedAt": "2026-12-30T07:22:07.897Z"
+  },
+  "problems": [
+    {
+      "type": "no_mobile_layout",
+      "title": "The website is not set up for phones",
+      "problem": "On a phone the whole page is shrunk to fit, so everything looks tiny.",
+      "why": "Visitors may have to pinch and zoom to find your number.",
+      "fix": "Move to a layout that adjusts itself to the size of the screen.",
+      "severity": 5,
+      "evidenceIds": [
+        "E05"
+      ]
+    },
+    {
+      "type": "no_hours",
+      "title": "We could not find your opening hours",
+      "problem": "The page says people can walk in any time, but we did not find opening hours.",
+      "why": "People may not know when to come and may choose a barber that says.",
+      "fix": "Add your hours as text next to your phone number.",
+      "severity": 3,
+      "evidenceIds": [
+        "E14"
+      ]
+    },
+    {
+      "type": "phone_not_tappable",
+      "title": "The phone number is not set up to tap and call",
+      "problem": "Your number is shown as plain text.",
+      "why": "On some phones people may have to copy it by hand.",
+      "fix": "Turn the number into a link that starts a call.",
+      "severity": 3,
+      "evidenceIds": [
+        "E10"
+      ]
+    }
+  ],
+  "fixFirst": "Start with a layout that fits phones. The other two changes are easy to include at the same time.",
+  "rank": {
+    "level": "high",
+    "score": 82,
+    "reasons": [
+      "Serious problem: The website is not set up for phones",
+      "Can be reached by phone.",
+      "The main problems are ones a new website can solve."
+    ]
+  },
+  "message": "Hello, I opened the Old Town Barbers website on a phone and the page is shrunk so small that it is hard to read without zooming. I put together a short report with pictures and three simple fixes. Would it be useful if I sent it? Robin Vale, Vale Web Studio",
+  "messageEvidenceIds": [
+    "E05"
+  ],
+  "status": "replied",
+  "createdAt": "2026-12-30T07:22:01.458Z",
+  "updatedAt": "2026-12-30T07:22:52.169Z"
+}

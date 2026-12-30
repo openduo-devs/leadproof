@@ -1,0 +1,32 @@
+{
+  "name": "Hedge & Row",
+  "location": {
+    "lat": 10.41,
+    "lon": -30
+  },
+  "id": "r20261230-fck8tk-02",
+  "runId": "r20261230-fck8tk",
+  "businessType": "garden care",
+  "city": "Port Ellery",
+  "stage": "found",
+  "sources": [
+    {
+      "provider": "openstreetmap",
+      "url": "https://map.example.com/node/10",
+      "retrievedAt": "2026-12-30T07:22:52.177Z",
+      "attribution": "© OpenStreetMap contributors"
+    }
+  ],
+  "website": {
+    "status": "unknown",
+    "socialUrls": [],
+    "listedUrl": "https://hedgeandrow.example.com/",
+    "searches": []
+  },
+  "problems": [],
+  "message": "",
+  "messageEvidenceIds": [],
+  "status": "not_sent",
+  "createdAt": "2026-12-30T07:22:52.180Z",
+  "updatedAt": "2026-12-30T07:22:52.180Z"
+}

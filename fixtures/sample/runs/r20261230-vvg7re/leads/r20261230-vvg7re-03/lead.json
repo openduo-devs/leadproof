@@ -1,0 +1,71 @@
+{
+  "name": "Harborview Bikes",
+  "address": "9 Station Lane, Harborview",
+  "phone": "(555) 010-0155",
+  "location": {
+    "lat": 10.204,
+    "lon": -30
+  },
+  "id": "r20261230-vvg7re-03",
+  "runId": "r20261230-vvg7re",
+  "businessType": "independent shops and trades",
+  "city": "Harborview",
+  "stage": "saved",
+  "sources": [
+    {
+      "provider": "openstreetmap",
+      "url": "https://map.example.com/node/3",
+      "retrievedAt": "2026-12-30T07:22:01.445Z",
+      "attribution": "© OpenStreetMap contributors"
+    }
+  ],
+  "website": {
+    "status": "has_website",
+    "url": "https://harborviewbikes.example.com/",
+    "socialUrls": [],
+    "listedUrl": "https://harborviewbikes.example.com/",
+    "searches": [],
+    "verifiedAt": "2026-12-30T07:22:13.912Z"
+  },
+  "problems": [
+    {
+      "type": "broken_links",
+      "title": "Three menu links lead to an error page",
+      "problem": "We tested 4 links in your menu and 3 of them opened an error page.",
+      "why": "People who want repairs or hire may think the page is gone and leave.",
+      "fix": "Restore the missing pages or point the links to pages that work.",
+      "severity": 4,
+      "evidenceIds": [
+        "E16"
+      ]
+    },
+    {
+      "type": "no_hours",
+      "title": "We could not find your opening hours",
+      "problem": "We did not find opening hours on the pages we checked.",
+      "why": "People may not know when they can bring a bike in.",
+      "fix": "Add your hours near the link to call the workshop.",
+      "severity": 3,
+      "evidenceIds": [
+        "E14"
+      ]
+    }
+  ],
+  "fixFirst": "Start with the menu links. They are the first thing people tap.",
+  "rank": {
+    "level": "medium",
+    "score": 56,
+    "reasons": [
+      "Serious problem: Three menu links lead to an error page",
+      "Can be reached by phone.",
+      "Some of the problems match a website service."
+    ]
+  },
+  "message": "Hello, I was looking at the Harborview Bikes website and found that 3 of the 4 menu links I tested open an error page. I wrote a short report that lists them. Would you like a copy? Robin Vale, Vale Web Studio",
+  "messageEvidenceIds": [
+    "E16"
+  ],
+  "status": "sent",
+  "createdAt": "2026-12-30T07:22:01.458Z",
+  "updatedAt": "2026-12-30T07:22:52.167Z"
+}

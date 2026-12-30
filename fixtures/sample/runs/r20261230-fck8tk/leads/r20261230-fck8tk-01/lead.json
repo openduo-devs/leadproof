@@ -1,0 +1,60 @@
+{
+  "name": "Ellery Garden Care",
+  "address": "22 Orchard Way, Port Ellery",
+  "phone": "(555) 010-0148",
+  "location": {
+    "lat": 10.4,
+    "lon": -30
+  },
+  "id": "r20261230-fck8tk-01",
+  "runId": "r20261230-fck8tk",
+  "businessType": "garden care",
+  "city": "Port Ellery",
+  "stage": "saved",
+  "sources": [
+    {
+      "provider": "openstreetmap",
+      "url": "https://map.example.com/node/9",
+      "retrievedAt": "2026-12-30T07:22:52.177Z",
+      "attribution": "© OpenStreetMap contributors"
+    }
+  ],
+  "website": {
+    "status": "has_website",
+    "url": "https://ellerygardens.example.com/",
+    "socialUrls": [],
+    "listedUrl": "https://ellerygardens.example.com/",
+    "searches": [],
+    "verifiedAt": "2026-12-30T07:22:52.181Z"
+  },
+  "problems": [
+    {
+      "type": "site_down",
+      "title": "The website did not open",
+      "problem": "We tried your website address more than once and it showed an error page instead of your site.",
+      "why": "People looking for you may assume the business has closed.",
+      "fix": "Ask your website host to find out why the site is not loading and bring it back.",
+      "severity": 5,
+      "evidenceIds": [
+        "E01"
+      ]
+    }
+  ],
+  "fixFirst": "Contact your website host today and ask why the site shows an error.",
+  "rank": {
+    "level": "high",
+    "score": 70,
+    "reasons": [
+      "Serious problem: The website did not open",
+      "Can be reached by phone.",
+      "The main problems are ones a new website can solve."
+    ]
+  },
+  "message": "Hello, I tried to open the Ellery Garden Care website and it showed an error page both times. You may already know, but I wrote down what I saw in case it helps. Would you like me to send it? Robin Vale, Vale Web Studio",
+  "messageEvidenceIds": [
+    "E01"
+  ],
+  "status": "not_sent",
+  "createdAt": "2026-12-30T07:22:52.179Z",
+  "updatedAt": "2026-12-30T07:22:54.341Z"
+}

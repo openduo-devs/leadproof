@@ -1,0 +1,33 @@
+{
+  "name": "Pier Eight Books",
+  "address": "8 Pier Approach, Harborview",
+  "location": {
+    "lat": 10.207,
+    "lon": -30
+  },
+  "id": "r20261230-vvg7re-08",
+  "runId": "r20261230-vvg7re",
+  "businessType": "independent shops and trades",
+  "city": "Harborview",
+  "stage": "skipped",
+  "skipReason": "We could not tell whether this business has a website.",
+  "sources": [
+    {
+      "provider": "openstreetmap",
+      "url": "https://map.example.com/node/8",
+      "retrievedAt": "2026-12-30T07:22:01.445Z",
+      "attribution": "© OpenStreetMap contributors"
+    }
+  ],
+  "website": {
+    "status": "unknown",
+    "socialUrls": [],
+    "searches": []
+  },
+  "problems": [],
+  "message": "",
+  "messageEvidenceIds": [],
+  "status": "not_sent",
+  "createdAt": "2026-12-30T07:22:01.463Z",
+  "updatedAt": "2026-12-30T07:22:52.160Z"
+}
