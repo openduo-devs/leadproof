@@ -9,7 +9,7 @@
     "node": ">=22.19"
   },
   "scripts": {
-    "setup": "npm install --no-fund --no-audit && playwright install chromium && tsx src/cli/main.ts doctor",
+    "setup": "node scripts/setup.ts",
     "dev": "tsx src/server/main.ts",
     "dev:mock": "tsx src/server/main.ts --mock",
     "start": "node dist/src/server/main.js",

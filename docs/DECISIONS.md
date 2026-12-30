@@ -75,3 +75,6 @@ Not tested:
 - A real run that writes a website report for a local business. The test network blocked those websites, so Claude skipped them, as it should.
 - A real usage limit, a real expired sign-in, and runs with more than 2 leads. The first two were played by a stand-in for the `claude` command.
 - A question and answer session with the skill, where it has to ask for missing input.
+
+## After the first install on a Mac
+- **`npm run setup` is a small script** that removes `npm_config_allow_scripts` from the environment before installing. Recent npm versions stop with `EALLOWSCRIPTS` when that variable is set. npm then uses `package.json` and `.npmrc`, so no extra install scripts are allowed.
